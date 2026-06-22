@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>White Mirror</title>
+<style>
+    body {
+        background-color: #3a5075;
+        font-family: 'Nunito', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /*.container {
+        justify-content: center;
+        align-items: center;
+        width: 360px;
+        background: #3a5075;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        color: white;
+    }*/
+    
+  .card {
+    width: 800px;
+    background: #3a5075;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+
+  }
+
+  /* Header / logo zone */
+  .card-header {
+    background: linear-gradient(160deg, #d8e8f5 0%, #b8d4ed 60%, #9dc2e4 100%);
+    padding: 30px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -20px;
+    right: -20px;
+    height: 70px;
+    background: #3a5075;
+    border-radius: 50%;
+  }
+
+    
+  /* Form zone */
+  .card-body {
+    padding: 28px 24px 20px;
+    font-size: 24px;
+  }
+
+  /* Footer */
+  .card-footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 24px;
+  }
+</style>
+
+<body>
+    <div class="card">  
+        <div class="card-header">
+                <div class="card-body">Votre compte a été suspendu. Merci de contacter Manager-nim via votre PISO</div>
+                <p id="result"></p>
+            <div class="card-footer"></div>
+        </div>
+    </div>
+</body>
+
+<script>
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    document.getElementById("result").textContent = "User: " + username + "  |  " + "Votre mot de passe: " + " " + password;
+</script>
